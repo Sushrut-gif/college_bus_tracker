@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Module - College Bus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="driver">
+<header class="topbar">
+    <div class="topbar-inner">
+        <img class="topbar-logo" src="./logo.jpeg" alt="College logo">
+        <h1>College Bus Tracker Driver Console</h1>
+    </div>
+</header>
+
+<main class="driver-wrap">
+    <section class="card intro">
+        <a class="back-link" href="./index.html">Back to Home</a>
+        <h2>Driver Module</h2>
+        <p>Select your name and route. Start trip to share live GPS every 5 seconds and send urgent status alerts to admin/students.</p>
+    </section>
+
+    <section class="card" id="driver-login-panel">
+        <form id="driver-login-form" novalidate>
+            <div class="field">
+                <label for="driver-name">Driver Name</label>
+                <select id="driver-name" required>
+                    <option value="">Select Driver</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="driver-route">Bus Route</label>
+                <select id="driver-route" required>
+                    <option value="">Select Route</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="driver-password">Password</label>
+                <input id="driver-password" type="password" placeholder="Enter your password" required>
+            </div>
+            <button class="primary-btn" type="submit">Open Driver Dashboard</button>
+        </form>
+        <p id="driver-auth-message" class="message info">
+            Demo drivers: Ramesh Patil (Railway Station - Campus, password: Ramesh@123), 
+            Santosh Kale (Hotgi Road - Campus, password: Santosh@123), 
+            Mahesh Pawar (Jule Solapur - Campus, password: Mahesh@123)
+        </p>
+        <div style="margin-top: 10px;">
+            <button type="button" id="debug-btn" style="padding: 5px 10px; background: #666; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Debug Data</button>
+        </div>
+    </section>
+
+    <section class="card hidden" id="driver-dashboard">
+        <div class="meta-grid">
+            <div class="meta-box">
+                <span>Logged Bus</span>
+                <strong id="driver-active-bus">--</strong>
+            </div>
+            <div class="meta-box">
+                <span>Trip State</span>
+                <strong id="driver-trip-state">Inactive</strong>
+            </div>
+        </div>
+
+        <div class="touch-actions">
+            <button id="start-trip-btn" class="touch-btn start" type="button">Start Trip</button>
+            <button id="end-trip-btn" class="touch-btn end" type="button" disabled>End Trip</button>
+            <button id="traffic-alert-btn" class="touch-btn traffic" type="button">Traffic Jam</button>
+            <button id="breakdown-alert-btn" class="touch-btn breakdown" type="button">Breakdown</button>
+        </div>
+
+        <div class="status-box">
+            <div id="driver-location-text">Location: --</div>
+            <div id="driver-last-sync">Last Sync: --</div>
+            <div id="driver-alert-state">Alert Status: None</div>
+        </div>
+
+        <p id="driver-status-message" class="message info">Ready.</p>
+    </section>
+</main>
+
+<script>
+window.APP_CONFIG = window.APP_CONFIG || {};
+</script>
+<script type="module" src="./app-logic.js"></script>
+</body>
+</html>

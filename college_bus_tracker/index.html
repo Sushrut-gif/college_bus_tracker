@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Bus Tracker - Sinhgad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Loading page">
+    <div class="loader-panel">
+        <img class="loader-logo" src="./logo.jpeg" alt="">
+        <h2>College Bus Tracker</h2>
+        <p>Preparing home dashboard and role access...</p>
+        <div class="loader-track"><span></span></div>
+    </div>
+</div>
+
+<header class="topbar">
+    <div class="brand">
+        <img class="brand-mark" src="./logo.jpeg" alt="SPSPM logo">
+        <h1>N B Navale Sinhgad College Of Engineering, Solapur</h1>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="hero">
+        <p class="hero-pill">Real-Time Campus Transport</p>
+        <h2>Never Miss Your <span>Campus Bus</span> Again</h2>
+        <p class="hero-subtitle">
+            Track buses in real-time, share live locations, and manage your college transport in one place.
+        </p>
+        <div class="hero-stats">
+            <article>
+                <strong>24/7</strong>
+                <span>Live Tracking</span>
+            </article>
+            <article>
+                <strong>3 Roles</strong>
+                <span>Student, Driver, Admin</span>
+            </article>
+            <article>
+                <strong>Instant</strong>
+                <span>Bus Proximity Alerts</span>
+            </article>
+        </div>
+    </section>
+
+    <section id="role-section" class="role-section">
+        <p class="role-title">Select your role to get started</p>
+        <div class="role-grid">
+            <a class="role-card student" href="./student.html">
+                <div class="role-icon">
+                    <img src="./student-icon.svg" alt="" aria-hidden="true">
+                </div>
+                <h3>Student</h3>
+                <p>Track your bus in real-time and never miss a ride.</p>
+                <span class="role-link">Open Dashboard</span>
+            </a>
+
+            <a class="role-card driver" href="./driver.html">
+                <div class="role-icon">
+                    <img src="./driver-icon.svg" alt="" aria-hidden="true">
+                </div>
+                <h3>Bus Driver</h3>
+                <p>Share your live location with students on your route.</p>
+                <span class="role-link">Open Dashboard</span>
+            </a>
+
+            <a class="role-card admin" href="./admin.html">
+                <div class="role-icon">
+                    <img src="./admin-icon.svg" alt="" aria-hidden="true">
+                </div>
+                <h3>Admin</h3>
+                <p>Manage routes, drivers, and monitor all buses.</p>
+                <span class="role-link">Open Dashboard</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="contact-shortcut">
+        <h3>Need Help With Route, Login, or Tracking?</h3>
+        <p>Reach the transport support team directly from the Contact Us page.</p>
+        <a class="contact-shortcut-link" href="./contact.html">Contact Us</a>
+    </section>
+</main>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

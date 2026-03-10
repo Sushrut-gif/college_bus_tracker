@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - College Bus Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="student">
+
+<div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Loading page">
+    <div class="loader-panel">
+        <img class="loader-logo" src="./logo.jpeg" alt="">
+        <h2>Student Dashboard</h2>
+        <p>Loading live bus map and proximity alerts...</p>
+        <div class="loader-track"><span></span></div>
+    </div>
+</div>
+
+<header class="topbar">
+    <div class="brand">
+        <img class="brand-mark" src="./logo.jpeg" alt="SPSPM logo">
+        <h1>N B Navale Sinhgad College Of Engineering, Solapur</h1>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="page-intro">
+        <a class="back-link" href="./index.html">Back to Home</a>
+        <h2>Student Dashboard</h2>
+        <p>Select your route to track live bus position, stops, driver details, ETA, and geofence alerts in Solapur city.</p>
+    </section>
+
+    <section class="dashboard-card student-shell">
+        <aside class="student-sidebar">
+            <article class="sidebar-card">
+                <h3>Route Selection</h3>
+                <label for="route-select">Choose Route</label>
+                <select id="route-select">
+                    <option value="">Loading routes...</option>
+                </select>
+                <p id="selected-bus-label" class="route-meta">Assigned bus: --</p>
+                <p id="bus-status-text" class="mini-text">Waiting for bus data...</p>
+            </article>
+
+            <article class="sidebar-card">
+                <h3>Driver Identity Card</h3>
+                <div class="driver-identity">
+                    <img id="driver-photo" src="./logo.jpeg" alt="Driver profile photo">
+                    <div>
+                        <p class="identity-label">Driver Name</p>
+                        <h4 id="driver-name">Not assigned</h4>
+                        <a id="driver-phone" class="driver-phone disabled" href="javascript:void(0)">Phone unavailable</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="sidebar-card">
+                <h3>Stop & ETA</h3>
+                <p class="mini-text">Select a stop from the list or use your current location.</p>
+                <div class="button-row">
+                    <button id="use-my-stop-btn" class="btn btn-student" type="button">Use My Location</button>
+                </div>
+                <p id="eta-display" class="eta-display">Arriving in -- mins</p>
+                <p id="distance-display" class="mini-text">Distance to stop: --</p>
+                <div id="proximity-alert" class="proximity-alert" role="alert">
+                    Bus is within 500 meters of your stop.
+                </div>
+            </article>
+
+            <article class="sidebar-card">
+                <h3>Bus Stops</h3>
+                <p class="mini-text">Tap any stop to set it as your destination.</p>
+                <ul id="route-stops-list" class="stops-list">
+                    <li class="stop-placeholder">Select a route to view stops.</li>
+                </ul>
+            </article>
+        </aside>
+
+        <div class="map-column">
+            <div class="map-head">
+                <h3>Live Solapur Bus Map</h3>
+                <p>Static route polyline + real-time bus marker from local live database.</p>
+            </div>
+            <div id="map"></div>
+        </div>
+    </section>
+</main>
+
+<script>
+window.APP_CONFIG = window.APP_CONFIG || {
+    googleDistanceMatrixApiKey: "YOUR_GOOGLE_DISTANCE_MATRIX_API_KEY"
+};
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

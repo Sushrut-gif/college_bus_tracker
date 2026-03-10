@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Module - College Bus Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="topbar-left">
+            <img class="topbar-logo" src="./logo.jpeg" alt="College logo">
+            <h1>College Bus Tracker Admin Dashboard</h1>
+        </div>
+        <button id="admin-logout-btn" class="btn-red hidden">Log Out</button>
+    </div>
+</header>
+
+<main class="admin-screen">
+    <section class="admin-auth" id="admin-auth-panel">
+        <article class="panel admin-auth-card">
+            <div class="panel-head">
+                <a class="back-link" href="./index.html">Back to Home</a>
+                <h2>Admin Login</h2>
+                <p>Enter admin name, ID, and password to open the dashboard.</p>
+            </div>
+            <div class="panel-body">
+                <form id="admin-login-form" novalidate>
+                    <div class="field">
+                        <label for="admin-name">Admin Name</label>
+                        <input id="admin-name" type="text" placeholder="Transport Admin" required>
+                    </div>
+                    <div class="field">
+                        <label for="admin-id">Admin ID</label>
+                        <input id="admin-id" type="text" placeholder="ADMIN001" required>
+                    </div>
+                    <div class="field">
+                        <label for="admin-password">Password</label>
+                        <input id="admin-password" type="password" placeholder="Enter secure password" required>
+                    </div>
+                    <button class="btn-blue" type="submit">Login to Dashboard</button>
+                </form>
+                <p id="admin-auth-message" class="message info">
+                    Demo default: Name <strong>Admin</strong>, ID <strong>ADMIN001</strong>, Password <strong>Admin@123</strong>
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section class="admin-layout hidden" id="admin-dashboard">
+        <aside class="sidebar">
+            <section class="panel">
+                <div class="panel-head">
+                    <a class="back-link" href="./index.html">Back to Home</a>
+                    <h2>Fleet Summary</h2>
+                    <p>Real-time overview of active and delayed buses.</p>
+                </div>
+                <div class="panel-body stats-grid">
+                    <article class="stat">
+                        <span>Total Buses</span>
+                        <strong id="stat-total-buses">0</strong>
+                    </article>
+                    <article class="stat">
+                        <span>Active Buses</span>
+                        <strong id="stat-active-buses">0</strong>
+                    </article>
+                    <article class="stat">
+                        <span>Delayed Buses</span>
+                        <strong id="stat-delayed-buses">0</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h3>Bus & Route Management</h3>
+                    <p>Add, edit, or delete bus details and assign routes.</p>
+                </div>
+                <div class="panel-body">
+                    <form id="bus-route-form" novalidate>
+                        <div class="field">
+                            <label for="bus-route-id">Bus ID</label>
+                            <input id="bus-route-id" type="text" placeholder="BUS_101" required>
+                        </div>
+                        <div class="field">
+                            <label for="bus-route-number">Bus Number</label>
+                            <input id="bus-route-number" type="text" placeholder="MH-13-AZ-1234" required>
+                        </div>
+                        <div class="field">
+                            <label for="bus-route-name">Route Name</label>
+                            <input id="bus-route-name" type="text" placeholder="Railway Station - Campus" required>
+                        </div>
+                        <div class="field">
+                            <label for="bus-route-stops">Stops (one stop per line)</label>
+                            <textarea id="bus-route-stops" placeholder="Railway Station&#10;Sidheshwar Temple&#10;College Main Gate" required></textarea>
+                        </div>
+                        <div class="actions">
+                            <button class="btn-blue" type="submit">Save / Update Bus & Route</button>
+                            <button id="bus-route-delete-btn" class="btn-red" type="button">Delete Bus & Route</button>
+                        </div>
+                    </form>
+                    <p id="bus-route-message" class="message info">Enter Bus ID, Bus Number, Route Name, and Stops to manage bus and route records collectively.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h3>Driver Management</h3>
+                    <p>Add, edit, or delete driver details and assign to buses.</p>
+                </div>
+                <div class="panel-body">
+                    <form id="driver-form" novalidate>
+                        <div class="field">
+                            <label for="driver-bus-id">Bus ID</label>
+                            <input id="driver-bus-id" type="text" placeholder="BUS_101" required>
+                        </div>
+                        <div class="field">
+                            <label for="driver-name">Driver Name</label>
+                            <input id="driver-name" type="text" placeholder="Ramesh Patil" required>
+                        </div>
+                        <div class="field">
+                            <label for="driver-phone">Driver Phone</label>
+                            <input id="driver-phone" type="text" placeholder="+91 9876543210" required>
+                        </div>
+                        <div class="field">
+                            <label for="driver-password">Driver Password</label>
+                            <input id="driver-password" type="password" placeholder="Set secure password for driver" required>
+                        </div>
+                        <div class="field">
+                            <label for="driver-photo">Driver Photo URL</label>
+                            <input id="driver-photo" type="url" placeholder="https://example.com/photo.jpg">
+                        </div>
+                        <div class="actions">
+                            <button class="btn-blue" type="submit">Save / Update Driver</button>
+                            <button id="driver-delete-btn" class="btn-red" type="button">Delete Driver</button>
+                        </div>
+                    </form>
+                    <p id="driver-message" class="message info">Enter Bus ID and Driver details to manage driver records.</p>
+                </div>
+            </section>
+
+
+        </aside>
+
+        <section class="main">
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>Live Dashboard</h2>
+                    <p>All active buses are shown on a single map with Bus Number and Driver Name.</p>
+                </div>
+                <div class="panel-body">
+                    <div style="display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="bus-selector" style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px;">Select Bus to Track</label>
+                            <select id="bus-selector" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                                <option value="">-- All Buses --</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px;">Live Location Info</label>
+                            <div id="selected-bus-info" style="padding: 8px; background: #f5f5f5; border-radius: 4px; font-size: 13px; line-height: 1.6;">
+                                <div>Bus: <strong>--</strong></div>
+                                <div>Driver: <strong>--</strong></div>
+                                <div>Latitude: <strong>--</strong></div>
+                                <div>Longitude: <strong>--</strong></div>
+                                <div>Last Updated: <strong>--</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="admin-live-map"></div>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <h3>Bus & Driver Information</h3>
+                    <p>Separate columns showing bus details and assigned driver information.</p>
+                </div>
+                <div class="panel-body">
+                    <table class="logs-table" aria-label="Bus and driver information table">
+                        <thead>
+                            <tr>
+                                <th colspan="3" class="group-header bus-group">Bus Information</th>
+                                <th colspan="3" class="group-header driver-group">Driver Information</th>
+                            </tr>
+                            <tr>
+                                <th>Bus ID</th>
+                                <th>Bus Number</th>
+                                <th>Route</th>
+                                <th>Driver Name</th>
+                                <th>Phone</th>
+                                <th>Password</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drivers-info-body">
+                            <tr>
+                                <td colspan="6">Waiting for bus and driver records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <h3>System Logs</h3>
+                    <p>Last location update log for each bus (offline detection included).</p>
+                </div>
+                <div class="panel-body">
+                    <table class="logs-table" aria-label="System logs table">
+                        <thead>
+                            <tr>
+                                <th>Bus ID</th>
+                                <th>Bus Number</th>
+                                <th>Driver</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="system-logs-body">
+                            <tr>
+                                <td colspan="5">Waiting for live data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </section>
+</main>
+
+<script>
+window.APP_CONFIG = window.APP_CONFIG || {
+    adminAuth: {
+        name: "Admin",
+        id: "ADMIN001",
+        password: "Admin@123"
+    }
+};
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./app-logic.js"></script>
+</body>
+</html>
